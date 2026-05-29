@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohammad Maaz — Project Coordinator</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1c1c1a;
+    --muted: #6a6a62;
+    --accent: #c47f2e;
+    --accent-light: rgba(196,127,46,.12);
+    --bg: #f6f4f0;
+    --white: #fdfcfa;
+    --border: #e3dfd7;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    font-size: 16px;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.3rem 3rem;
+    background: rgba(246,244,240,.9);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    animation: fadeDown .7s ease both;
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem; color: var(--ink); text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--muted);
+    font-size: .8rem; letter-spacing: .09em; text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; place-items: center;
+    padding: 8rem 3rem 5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 65% 55% at 50% 42%, rgba(196,127,46,.14) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  /* floating geometric accents */
+  .hero::after {
+    content: '';
+    position: absolute; width: 340px; height: 340px;
+    border: 1px solid rgba(196,127,46,.15); border-radius: 50%;
+    top: 12%; right: 8%; pointer-events: none;
+    animation: spin 28s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: .5rem;
+    font-size: .73rem; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1.6rem;
+    animation: fadeUp .8s .1s ease both;
+  }
+  .hero-tag::before, .hero-tag::after {
+    content: ''; display: inline-block;
+    width: 28px; height: 1px; background: var(--accent); opacity: .6;
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3.2rem, 9vw, 7rem);
+    line-height: 1.02; letter-spacing: -.025em; color: var(--ink);
+    animation: fadeUp .8s .2s ease both;
+  }
+  h1 em { font-style: italic; color: var(--accent); }
+
+  .hero-role {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: var(--muted); letter-spacing: .06em; text-transform: uppercase;
+    margin-top: .6rem;
+    animation: fadeUp .8s .3s ease both;
+  }
+
+  .hero-sub {
+    max-width: 540px; margin: 1.6rem auto 0;
+    color: var(--muted); font-size: 1rem;
+    animation: fadeUp .8s .4s ease both;
+  }
+
+  .hero-badges {
+    display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center;
+    margin-top: 1.6rem;
+    animation: fadeUp .8s .5s ease both;
+  }
+  .badge {
+    font-size: .72rem; letter-spacing: .07em; text-transform: uppercase;
+    padding: .3rem .8rem; border: 1px solid var(--border);
+    color: var(--muted); background: var(--white);
+  }
+
+  .hero-cta {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    margin-top: 2.5rem;
+    animation: fadeUp .8s .6s ease both;
+  }
+  .btn {
+    display: inline-block; text-decoration: none;
+    padding: .78rem 2.1rem;
+    font-size: .82rem; letter-spacing: .07em; text-transform: uppercase;
+    transition: all .25s;
+  }
+  .btn-primary { background: var(--ink); color: var(--white); }
+  .btn-primary:hover { background: var(--accent); }
+  .btn-outline { border: 1px solid var(--border); color: var(--muted); }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* SECTIONS */
+  section { padding: 6rem 3rem; }
+  .container { max-width: 1040px; margin: 0 auto; }
+  .section-label {
+    font-size: .7rem; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: .9rem;
+  }
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    line-height: 1.12; margin-bottom: 3rem; color: var(--ink);
+  }
+
+  /* ABOUT STRIP */
+  .about-strip {
+    background: var(--ink); color: var(--white);
+    padding: 3rem;
+  }
+  .about-strip-inner {
+    max-width: 1040px; margin: 0 auto;
+    display: flex; align-items: center; gap: 4rem; flex-wrap: wrap;
+  }
+  .about-strip h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem; color: var(--white); margin-bottom: .6rem;
+  }
+  .about-strip p { color: rgba(255,255,255,.55); font-size: .92rem; max-width: 560px; }
+  .stats { display: flex; gap: 3rem; flex-shrink: 0; flex-wrap: wrap; }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.6rem; color: var(--accent); display: block;
+  }
+  .stat-label { font-size: .72rem; color: rgba(255,255,255,.4); letter-spacing: .08em; text-transform: uppercase; }
+
+  /* SKILLS */
+  #skills { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.4rem;
+  }
+  .skill-card {
+    padding: 1.7rem;
+    border: 1px solid var(--border); background: var(--bg);
+    transition: border-color .25s, transform .28s;
+    position: relative; overflow: hidden;
+  }
+  .skill-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: var(--accent); transform: scaleX(0); transform-origin: left;
+    transition: transform .3s ease;
+  }
+  .skill-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .skill-card:hover::before { transform: scaleX(1); }
+  .skill-icon { font-size: 1.7rem; margin-bottom: .7rem; }
+  .skill-card h3 { font-size: .95rem; font-weight: 500; margin-bottom: .45rem; }
+  .skill-card p { font-size: .83rem; color: var(--muted); line-height: 1.55; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .9rem; }
+  .tag {
+    font-size: .68rem; letter-spacing: .06em; text-transform: uppercase;
+    padding: .22rem .6rem; border: 1px solid var(--border); color: var(--muted);
+  }
+
+  /* EXPERIENCE */
+  #experience { background: var(--bg); }
+  .timeline { position: relative; padding-left: 2.2rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 8px; bottom: 8px;
+    width: 1px; background: var(--border);
+  }
+  .timeline-item {
+    position: relative; padding-bottom: 3rem;
+    opacity: 0; transform: translateY(22px);
+    transition: opacity .55s, transform .55s;
+  }
+  .timeline-item.visible { opacity: 1; transform: none; }
+  .timeline-item::before {
+    content: ''; position: absolute; left: -2.2rem; top: 9px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent); border: 2px solid var(--bg);
+    box-shadow: 0 0 0 3px var(--border);
+  }
+  .tl-period {
+    font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: .25rem;
+  }
+  .tl-role {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.35rem; margin-bottom: .15rem; color: var(--ink);
+  }
+  .tl-company { color: var(--muted); font-size: .88rem; margin-bottom: .7rem; }
+  .tl-client { font-size: .78rem; color: var(--accent); margin-bottom: .6rem; font-weight: 500; letter-spacing: .04em; }
+  .tl-bullets { list-style: none; padding: 0; }
+  .tl-bullets li {
+    font-size: .88rem; color: var(--muted); padding: .28rem 0 .28rem 1.1rem;
+    position: relative; line-height: 1.55;
+  }
+  .tl-bullets li::before {
+    content: '—'; position: absolute; left: 0; color: var(--accent); font-size: .75rem;
+  }
+
+  /* CERTIFICATIONS */
+  #certs { background: var(--white); border-top: 1px solid var(--border); }
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1.2rem;
+  }
+  .cert-card {
+    padding: 1.4rem 1.5rem;
+    border: 1px solid var(--border); background: var(--bg);
+    display: flex; gap: 1rem; align-items: flex-start;
+    transition: border-color .25s, transform .25s;
+  }
+  .cert-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .cert-icon { font-size: 1.4rem; flex-shrink: 0; }
+  .cert-card h4 { font-size: .9rem; font-weight: 500; margin-bottom: .2rem; }
+  .cert-card p { font-size: .78rem; color: var(--muted); }
+
+  /* CONTACT */
+  #contact {
+    background: var(--ink); color: var(--white);
+    text-align: center;
+  }
+  #contact .section-label { color: var(--accent); }
+  #contact h2 { color: var(--white); margin-bottom: .8rem; }
+  #contact > .container > p { color: rgba(255,255,255,.5); max-width: 420px; margin: 0 auto 2.5rem; }
+  .contact-grid {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+  .contact-link {
+    display: inline-flex; align-items: center; gap: .5rem;
+    text-decoration: none; color: rgba(255,255,255,.6);
+    font-size: .8rem; letter-spacing: .07em; text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,.12);
+    padding: .72rem 1.6rem;
+    transition: all .25s;
+  }
+  .contact-link:hover { color: var(--white); border-color: var(--accent); }
+  .avail-badge {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: rgba(196,127,46,.15); border: 1px solid rgba(196,127,46,.3);
+    color: var(--accent); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase;
+    padding: .4rem 1rem; margin-bottom: 2rem;
+  }
+  .avail-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: #4caf50;
+    animation: pulse 1.8s ease infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1}50%{opacity:.4} }
+
+  footer {
+    text-align: center; padding: 1.4rem;
+    background: var(--ink); color: rgba(255,255,255,.2);
+    font-size: .73rem; border-top: 1px solid rgba(255,255,255,.06);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none} }
+  @keyframes fadeDown { from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none} }
+  .reveal { opacity:0; transform:translateY(28px); transition:opacity .6s ease,transform .6s ease; }
+  .reveal.visible { opacity:1; transform:none; }
+
+  @media(max-width:768px) {
+    nav { padding: 1.1rem 1.4rem; }
+    .nav-links { gap: 1rem; }
+    section { padding: 4rem 1.4rem; }
+    .hero { padding: 7rem 1.4rem 4rem; }
+    .about-strip { padding: 2.5rem 1.4rem; }
+    .about-strip-inner { gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Mohammad Maaz</a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certs">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <span class="hero-tag">Project Coordinator · Dubai, UAE</span>
+    <h1>Mohammad<br><em>Maaz</em></h1>
+    <p class="hero-role">Mechanical Engineer &amp; Project Coordinator</p>
+    <p class="hero-sub">5+ years delivering Elevator, Escalator &amp; HVAC projects across UAE, India, and Saudi Arabia — on time, on scope, on budget.</p>
+    <div class="hero-badges">
+      <span class="badge">Immediate Joiner</span>
+      <span class="badge">B.Tech Mechanical Engineering</span>
+      <span class="badge">HVAC · MEP · Elevators</span>
+      <span class="badge">Dubai Based</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#experience" class="btn btn-primary">View Experience</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT STRIP -->
+<div class="about-strip">
+  <div class="about-strip-inner">
+    <div>
+      <h3>Engineering meets coordination.</h3>
+      <p>As a Mechanical Engineer turned Project Coordinator, I bridge the technical and operational worlds — managing schedules, procurement, teams, and client communication across complex MEP and elevator projects in the Gulf region.</p>
+    </div>
+    <div class="stats">
+      <div><span class="stat-num">5+</span><span class="stat-label">Years Experience</span></div>
+      <div><span class="stat-num">4</span><span class="stat-label">Countries / Regions</span></div>
+      <div><span class="stat-num">3</span><span class="stat-label">Industries</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <p class="section-label reveal">Capabilities</p>
+    <h2 class="reveal">Skills &amp; Expertise</h2>
+    <div class="skills-grid">
+
+      <div class="skill-card reveal">
+        <div class="skill-icon">📋</div>
+        <h3>Project Coordination</h3>
+        <p>End-to-end project management — scheduling, tracking, reporting, and stakeholder updates across HVAC, elevator, and MEP projects.</p>
+        <div class="skill-tags">
+          <span class="tag">Master Schedule</span>
+          <span class="tag">Progress Reports</span>
+          <span class="tag">Risk Escalation</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon">🏗️</div>
+        <h3>MEP & HVAC Systems</h3>
+        <p>Deep domain knowledge in HVAC installation, testing, commissioning, and MEP coordination with engineers and subcontractors.</p>
+        <div class="skill-tags">
+          <span class="tag">HVAC</span>
+          <span class="tag">MEP</span>
+          <span class="tag">Commissioning</span>
+          <span class="tag">AHUs / FCUs</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon">🛗</div>
+        <h3>Elevator & Escalator</h3>
+        <p>Coordinated projects with Kone, Schindler, and Otis — managing quotations, schedules, and client communications.</p>
+        <div class="skill-tags">
+          <span class="tag">Kone</span>
+          <span class="tag">Schindler</span>
+          <span class="tag">Otis</span>
+          <span class="tag">Quotations</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon">📦</div>
+        <h3>Procurement & Materials</h3>
+        <p>Coordinating with procurement teams for material delivery, submittal tracking, and approval management.</p>
+        <div class="skill-tags">
+          <span class="tag">Material Submittals</span>
+          <span class="tag">BOQ Review</span>
+          <span class="tag">Vendor Coordination</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon">📊</div>
+        <h3>Reporting & Documentation</h3>
+        <p>Daily, weekly, and monthly reports; manpower planning; document control; project tracking and correspondence.</p>
+        <div class="skill-tags">
+          <span class="tag">MS Excel</span>
+          <span class="tag">MS Word</span>
+          <span class="tag">Document Control</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon">🔍</div>
+        <h3>QC & Inspection</h3>
+        <p>NDT Level II certified; experienced in valve inspection per API/ASME standards, WPS implementation, and welder qualification.</p>
+        <div class="skill-tags">
+          <span class="tag">NDT Level II</span>
+          <span class="tag">API / ASME</span>
+          <span class="tag">QC Inspection</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon">✏️</div>
+        <h3>CAD & Design Tools</h3>
+        <p>Proficient in AutoCAD MEP and Revit MEP for drawing review, coordination, and documentation.</p>
+        <div class="skill-tags">
+          <span class="tag">AutoCAD MEP</span>
+          <span class="tag">Revit MEP</span>
+          <span class="tag">Drawing Review</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon">🌐</div>
+        <h3>Languages</h3>
+        <p>Fluent communicator across multicultural teams and international clients in the Gulf region.</p>
+        <div class="skill-tags">
+          <span class="tag">English</span>
+          <span class="tag">Hindi</span>
+          <span class="tag">Urdu</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <p class="section-label reveal">Career History</p>
+    <h2 class="reveal">Work Experience</h2>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <p class="tl-period">Jan 2026 – Apr 2026</p>
+        <p class="tl-role">Project Coordinator</p>
+        <p class="tl-company">Diamond Elevators &amp; Escalators Installation EST. · Dubai, UAE</p>
+        <p class="tl-client">Clients: Kone · Schindler · Otis</p>
+        <ul class="tl-bullets">
+          <li>Served as main point of contact for client communication and project status updates</li>
+          <li>Prepared and submitted accurate project quotations based on client requirements</li>
+          <li>Developed and maintained the master project schedule to track progress and deadlines</li>
+          <li>Prepared manpower reports ensuring optimal workforce allocation across projects</li>
+          <li>Coordinated with engineering, procurement, and site teams for smooth execution</li>
+          <li>Identified potential delays and escalated issues to management proactively</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <p class="tl-period">Jan 2025 – Oct 2025</p>
+        <p class="tl-role">Project Coordinator</p>
+        <p class="tl-company">ADVIK HVAC Solutions · Gurgaon, India</p>
+        <ul class="tl-bullets">
+          <li>Planned and scheduled HVAC project activities — installation, testing, and commissioning</li>
+          <li>Coordinated daily site activities with engineers, supervisors, and subcontractors</li>
+          <li>Prepared daily, weekly, and monthly progress reports for management</li>
+          <li>Tracked material submittals, approvals, and delivery status with procurement teams</li>
+          <li>Worked with commissioning teams to ensure smooth system handover</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <p class="tl-period">Oct 2024 – Jan 2025</p>
+        <p class="tl-role">QC Inspector (Shutdown)</p>
+        <p class="tl-company">AL-SAMAMAT Industrial Services · Yanbu, Saudi Arabia</p>
+        <ul class="tl-bullets">
+          <li>Overhauled and repaired Gate, Globe, Ball, Butterfly, Check, Control, and Safety Relief Valves</li>
+          <li>Performed inspection activities per API and ASME standards</li>
+          <li>Prepared initial and final inspection reports for all valve types</li>
+          <li>Monitored and supervised repair, overhaul, and testing prior to delivery</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <p class="tl-period">Nov 2021 – Sept 2024</p>
+        <p class="tl-role">Project Coordinator</p>
+        <p class="tl-company">VRV Aircon · New Delhi, India</p>
+        <ul class="tl-bullets">
+          <li>Coordinated HVAC project activities across installation, testing, and commissioning phases</li>
+          <li>Managed procurement coordination for timely delivery of ducts, pipes, AHUs, FCUs, and chillers</li>
+          <li>Monitored project timelines and ensured work progressed per the approved schedule</li>
+          <li>Resolved site issues by coordinating with relevant departments</li>
+          <li>Prepared comprehensive progress reports for management review</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <p class="tl-period">Aug 2019 – Feb 2021</p>
+        <p class="tl-role">QC Engineer</p>
+        <p class="tl-company">S.V. Infratech Engineers Pvt. Ltd. · Telangana, India</p>
+        <ul class="tl-bullets">
+          <li>Implemented and verified approved WPS before, during, and after welding operations</li>
+          <li>Conducted welder qualification tests and prepared qualification records</li>
+          <li>Performed visual inspection of welded joints and coordinated NDT activities</li>
+          <li>Witnessed NDT techniques: Penetrant Testing, Magnetic Particle Testing, Ultrasonic Testing</li>
+          <li>Prepared inspection reports and obtained client approvals</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certs">
+  <div class="container">
+    <p class="section-label reveal">Credentials</p>
+    <h2 class="reveal">Education &amp; Certifications</h2>
+    <div class="certs-grid">
+
+      <div class="cert-card reveal">
+        <div class="cert-icon">🎓</div>
+        <div>
+          <h4>B.Tech — Mechanical Engineering</h4>
+          <p>Dr. A.P.J. Abdul Kalam Technical University (AKTU) · 2015–2020 · UAE Attested</p>
+        </div>
+      </div>
+
+      <div class="cert-card reveal">
+        <div class="cert-icon">❄️</div>
+        <div>
+          <h4>HVAC Design &amp; Drafting</h4>
+          <p>Dhanush Engineering Services · New Delhi, India</p>
+        </div>
+      </div>
+
+      <div class="cert-card reveal">
+        <div class="cert-icon">🏗️</div>
+        <div>
+          <h4>Revit MEP</h4>
+          <p>Dhanush Engineering Services · Hyderabad, India</p>
+        </div>
+      </div>
+
+      <div class="cert-card reveal">
+        <div class="cert-icon">✏️</div>
+        <div>
+          <h4>AutoCAD MEP</h4>
+          <p>PTS CAD Expert · Delhi, India</p>
+        </div>
+      </div>
+
+      <div class="cert-card reveal">
+        <div class="cert-icon">💻</div>
+        <div>
+          <h4>Microsoft Office</h4>
+          <p>Coursera · Online Certification</p>
+        </div>
+      </div>
+
+      <div class="cert-card reveal">
+        <div class="cert-icon">🔬</div>
+        <div>
+          <h4>NDT Level II</h4>
+          <p>Advance Institute of NDT &amp; Training · Noida, India</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="section-label">Available Now</p>
+    <div class="avail-badge"><span class="avail-dot"></span> Immediate Joiner · Dubai, UAE</div>
+    <h2>Let's Work Together</h2>
+    <p>I'm actively seeking Project Coordinator / Project Manager roles in Dubai and the wider GCC. Reach out — I'm ready to start immediately.</p>
+    <div class="contact-grid">
+      <a href="mailto:maaz.mohammad1995@gmail.com" class="contact-link">✉ maaz.mohammad1995@gmail.com</a>
+      <a href="tel:+971541851307" class="contact-link">📞 +971-54 185 1307</a>
+      <a href="https://www.linkedin.com/in/mohammad-maaz-69262b13a" target="_blank" class="contact-link">💼 LinkedIn Profile</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Mohammad Maaz · Project Coordinator · Dubai, UAE</footer>
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal, .timeline-item').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
